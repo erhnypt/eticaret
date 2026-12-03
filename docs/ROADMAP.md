@@ -20,11 +20,11 @@ Bu yol haritası, Claude Code ile adım adım ve hatasız ilerlemek için fazlar
 - [x] `PaymentModule`: İyzico veya Stripe test ortamı entegrasyonu ve webhook doğrulaması.
 
 ## Faz 4: Mobil Uygulama (iOS & Android - Expo)
-- [ ] Expo Router ile Tab navigasyonu (`Ana Sayfa`, `Kategoriler`, `Sepetim`, `Hesabım`).
-- [ ] API istemcisi (Axios + TanStack Query + MMKV Token Interceptor).
-- [ ] Ürün listeleme, filtreleme ve varyant seçmeli (Renk/Beden) ürün detay ekranı.
-- [ ] Sepet ekranı ve adres seçimi ile ödeme akışı (WebView veya Native SDK).
-- [ ] Push Notification izinleri ve token kaydı.
+- [x] Expo Router ile Tab navigasyonu (`Ana Sayfa`, `Kategoriler`, `Sepetim`, `Hesabım`).
+- [x] API istemcisi (Axios + TanStack Query + MMKV Token Interceptor).
+- [x] Ürün listeleme, filtreleme ve varyant seçmeli (Renk/Beden) ürün detay ekranı.
+- [x] Sepet ekranı ve adres seçimi ile ödeme akışı (WebView veya Native SDK).
+- [x] Push Notification izinleri ve token kaydı.
 
 ## Faz 5: Web Mağaza ve Admin Paneli (Next.js)
 - [ ] Next.js App Router ile SEO uyumlu ürün listeleme ve detay sayfaları.

@@ -64,6 +64,13 @@ export class PaymentController {
     return { received: true };
   }
 
+  /** Ödeme sonrası yönlendirme hedefi: mobil WebView bu URL'yi yakalar, web'de basit bilgi sayfasıdır. */
+  @Public() @Get('return') @Header('Content-Type', 'text/html; charset=utf-8')
+  paymentReturn(@Query('status') status: string, @Res() res: Response): void {
+    const ok = status === 'success';
+    res.send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;text-align:center;padding:3rem"><h2>${ok ? 'Ödemeniz alındı' : 'Ödeme tamamlanmadı'}</h2><p>Uygulamaya dönebilirsiniz.</p></body>`);
+  }
+
   /** Yalnızca PAYMENT_PROVIDER=mock iken: ödemeyi simüle eden sayfa (geliştirme). */
   @Public() @Get('mock/:paymentId/pay') @Header('Content-Type', 'text/html; charset=utf-8')
   async mockPay(@Param('paymentId') paymentId: string, @Query('success') success: string, @Query('cancel') cancel: string, @Query('fail') fail: string | undefined, @Res() res: Response): Promise<void> {
