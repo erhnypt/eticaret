@@ -46,6 +46,24 @@ export class ProductService {
     return new Paginated(rows.map((p) => this.toListItem(p)), { page, limit, total, totalPages: Math.ceil(total / limit) });
   }
 
+  /** Admin: pasifler dahil tüm ürünler. */
+  async listAdmin(query: ProductQueryDto): Promise<Paginated<ProductListItem & { totalStock: number }>> {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    const where: Prisma.ProductWhereInput = query.q?.trim() ? { title: { contains: query.q.trim(), mode: 'insensitive' } } : {};
+    const [total, rows] = await this.prisma.$transaction([
+      this.prisma.product.count({ where }),
+      this.prisma.product.findMany({ where, orderBy: [{ createdAt: 'desc' }, { id: 'asc' }], skip: (page - 1) * limit, take: limit, include: { ...listInclude, variants: { select: { stock: true } } } }),
+    ]);
+    return new Paginated(rows.map((p) => ({ ...this.toListItem(p), totalStock: p.variants.reduce((n, v) => n + v.stock, 0) })), { page, limit, total, totalPages: Math.ceil(total / limit) });
+  }
+
+  async getAdmin(id: string): Promise<ProductDetail> {
+    const p = await this.prisma.product.findUnique({ where: { id }, include: detailInclude });
+    if (!p) throw new NotFoundException('Ürün bulunamadı.');
+    return this.toDetail(p);
+  }
+
   async getBySlug(slug: string): Promise<ProductDetail> {
     const p = await this.prisma.product.findUnique({ where: { slug }, include: detailInclude });
     if (!p || !p.isActive) throw new NotFoundException('Ürün bulunamadı.');

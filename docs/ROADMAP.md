@@ -27,9 +27,9 @@ Bu yol haritası, Claude Code ile adım adım ve hatasız ilerlemek için fazlar
 - [x] Push Notification izinleri ve token kaydı.
 
 ## Faz 5: Web Mağaza ve Admin Paneli (Next.js)
-- [ ] Next.js App Router ile SEO uyumlu ürün listeleme ve detay sayfaları.
-- [ ] Sepet ve ödeme adımlarının web arayüzüne bağlanması.
-- [ ] Basit Admin Paneli: Ürün ekleme, stok güncelleme ve sipariş durumunu (`Kargoya Verildi` vb.) değiştirme.
+- [x] Next.js App Router ile SEO uyumlu ürün listeleme ve detay sayfaları.
+- [x] Sepet ve ödeme adımlarının web arayüzüne bağlanması.
+- [x] Basit Admin Paneli: Ürün ekleme, stok güncelleme ve sipariş durumunu (`Kargoya Verildi` vb.) değiştirme.
 
 ## Faz 6: Yayın Öncesi Hazırlık (Production & Store)
 - [ ] App Store Connect ve Google Play Console yapılandırmaları (EAS Build).

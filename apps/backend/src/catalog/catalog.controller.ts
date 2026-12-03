@@ -76,3 +76,19 @@ export class ProductController {
     return this.products.removeVariant(id, variantId);
   }
 }
+
+@Roles('ADMIN', 'SUPER_ADMIN')
+@Controller('admin/products')
+export class AdminProductController {
+  constructor(private readonly products: ProductService) {}
+
+  @Get()
+  list(@Query() query: ProductQueryDto): Promise<Paginated<ProductListItem & { totalStock: number }>> {
+    return this.products.listAdmin(query);
+  }
+
+  @Get(':id')
+  get(@Param('id', ParseUUIDPipe) id: string): Promise<ProductDetail> {
+    return this.products.getAdmin(id);
+  }
+}
