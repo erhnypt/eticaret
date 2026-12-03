@@ -1,10 +1,13 @@
-import { BadRequestException, Body, Controller, Headers, HttpCode, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Headers, HttpCode, Post } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { CartService } from '../cart/cart.service';
 import type { AuthResult } from '@eticaret/shared-types';
 import { CurrentUser, JwtUser, Public } from '../common/decorators';
 import { AuthService } from './auth.service';
 import { DeviceTokenDto, LoginDto, OAuthDto, RefreshDto, RegisterDto } from './dto/auth.dto';
 
+/** Brute-force koruması: bu controller'da yalnızca sıkı "auth" limiti geçerli. */
+@SkipThrottle({ default: true })
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService, private readonly cart: CartService) {}
@@ -43,6 +46,12 @@ export class AuthController {
   @Post('device-token') @HttpCode(200)
   async deviceToken(@CurrentUser() user: JwtUser, @Body() dto: DeviceTokenDto): Promise<void> {
     await this.auth.saveDeviceToken(user.id, dto);
+  }
+
+  /** App Store 5.1.1(v): hesap oluşturan uygulamalar uygulama içinden hesap silmeyi sunmalıdır. */
+  @Delete('account') @HttpCode(200)
+  async deleteAccount(@CurrentUser() user: JwtUser): Promise<void> {
+    await this.auth.deleteAccount(user.id);
   }
 
   @Post('merge-cart') @HttpCode(200)

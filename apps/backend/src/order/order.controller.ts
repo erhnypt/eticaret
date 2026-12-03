@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Header, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, RawBodyRequest, Req, Res } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { SkipThrottle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import type { CheckoutResult, OrderDto } from '@eticaret/shared-types';
 import { CurrentUser, JwtUser, Public, Roles } from '../common/decorators';
@@ -50,6 +51,7 @@ export class AdminOrderController {
   }
 }
 
+@SkipThrottle() // sağlayıcı webhook'ları yüksek hacimli olabilir; imza doğrulaması zaten var
 @Controller('payments')
 export class PaymentController {
   constructor(private readonly orders: OrderService, private readonly payments: PaymentService, private readonly config: ConfigService) {}

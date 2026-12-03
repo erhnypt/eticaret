@@ -98,6 +98,14 @@ assert.ok(results.filter((r) => r.status === 409).every((r) => r.error.code === 
 assert.equal((await api('GET', `/products/${product.slug}`)).data.variants.find((v) => v.id === v2.id).stock, 0);
 step('eşzamanlı stok yarışı: 1 kazanan, 3 OUT_OF_STOCK');
 
+// 8) Hesap silme (App Store 5.1.1v): kişisel veri silinir, oturum kapanır, sipariş anonim kalır
+const del = await register('del'); const da = await address(del.accessToken);
+assert.equal((await api('DELETE', '/auth/account', { token: del.accessToken })).status, 200);
+assert.equal((await api('POST', '/auth/refresh', { body: { refreshToken: del.refreshToken } })).status, 401);
+assert.equal((await api('POST', '/auth/login', { body: { email: del.user.email, password: 'Sifre12345' } })).status, 401);
+assert.equal((await api('DELETE', '/auth/account', { token: admin })).status, 403);
+step('hesap silme');
+
 // temizlik: stoğu geri yükle
 await api('PATCH', `/products/${product.id}/variants/${v2.id}`, { token: admin, body: { stock: 25 } });
 console.log('\nTüm smoke testleri geçti.');

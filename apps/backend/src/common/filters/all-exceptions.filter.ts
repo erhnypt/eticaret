@@ -50,6 +50,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
           details = m;
         } else if (typeof m === 'string') message = m;
       }
+      if (status === 429) message = 'Çok fazla istek. Lütfen biraz sonra tekrar deneyin.';
       const code = details.length ? 'VALIDATION_ERROR' : (STATUS_CODES[status] ?? 'ERROR');
       return make(status, code, message, details);
     }

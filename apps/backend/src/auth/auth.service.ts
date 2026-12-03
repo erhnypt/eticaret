@@ -1,4 +1,4 @@
-import { ConflictException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { randomUUID } from 'crypto';
@@ -118,5 +118,27 @@ export class AuthService {
 
   private toAuthUser(u: User): AuthUser {
     return { id: u.id, email: u.email, firstName: u.firstName, lastName: u.lastName, phone: u.phone, role: u.role as Role };
+  }
+
+  /**
+   * Hesabı siler: kişisel veriler temizlenir, siparişler yasal saklama için anonimleştirilmiş kullanıcıya bağlı kalır.
+   * Not: Apple ile girişte Apple'ın token revoke API'si (REST) de çağrılmalıdır (bkz. docs/RELEASE.md).
+   */
+  async deleteAccount(userId: string): Promise<void> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) throw new UnauthorizedException('Kullanıcı bulunamadı.');
+    if (user.role !== 'CUSTOMER') throw new ForbiddenException('Yönetici hesapları uygulama içinden silinemez.');
+    await this.prisma.$transaction([
+      this.prisma.address.deleteMany({ where: { userId } }),
+      this.prisma.deviceToken.deleteMany({ where: { userId } }),
+      this.prisma.review.deleteMany({ where: { userId } }),
+      this.prisma.user.update({
+        where: { id: userId },
+        data: { email: `deleted-${userId}@deleted.invalid`, passwordHash: null, appleId: null, googleId: null, phone: null, firstName: 'Silinmiş', lastName: 'Kullanıcı' },
+      }),
+    ]);
+    // Oturumları kapat (refresh token'lar) ve sepeti sil.
+    const keys = await this.redis.keys(`refresh_token:${userId}:*`);
+    await this.redis.del(...keys, `cart:${userId}`);
   }
 }

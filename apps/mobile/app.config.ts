@@ -6,6 +6,7 @@ const config: ExpoConfig = {
   version: '1.0.0',
   scheme: 'myapp',
   orientation: 'portrait',
+  icon: './assets/icon.png',
   userInterfaceStyle: 'light',
   ios: {
     bundleIdentifier: 'com.eticaret.app',
@@ -16,6 +17,8 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.eticaret.app',
+    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#111827' },
+    permissions: ['POST_NOTIFICATIONS'],
     intentFilters: [
       { action: 'VIEW', autoVerify: true, data: [{ scheme: 'https', host: 'example.com', pathPrefix: '/product' }], category: ['BROWSABLE', 'DEFAULT'] },
     ],
@@ -24,6 +27,7 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-secure-store',
     'expo-web-browser',
+    ['expo-splash-screen', { image: './assets/splash-icon.png', backgroundColor: '#111827', imageWidth: 200 }],
     'expo-apple-authentication',
     ['expo-notifications', { color: '#111827' }],
   ],

@@ -32,6 +32,6 @@ Bu yol haritası, Claude Code ile adım adım ve hatasız ilerlemek için fazlar
 - [x] Basit Admin Paneli: Ürün ekleme, stok güncelleme ve sipariş durumunu (`Kargoya Verildi` vb.) değiştirme.
 
 ## Faz 6: Yayın Öncesi Hazırlık (Production & Store)
-- [ ] App Store Connect ve Google Play Console yapılandırmaları (EAS Build).
-- [ ] Apple Sign-In ve Gizlilik Politikası kontrolleri (App Store Review kuralları).
-- [ ] Rate Limiting, Helmet ve CORS güvenlik ayarları.
+- [x] App Store Connect ve Google Play Console yapılandırmaları (EAS Build).
+- [x] Apple Sign-In ve Gizlilik Politikası kontrolleri (App Store Review kuralları).
+- [x] Rate Limiting, Helmet ve CORS güvenlik ayarları.
