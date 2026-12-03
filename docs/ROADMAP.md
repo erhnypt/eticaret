@@ -9,10 +9,10 @@ Bu yol haritası, Claude Code ile adım adım ve hatasız ilerlemek için fazlar
 - [x] `packages/shared-types` paketinin yapılandırılması.
 
 ## Faz 2: Backend Çekirdek Modüller (NestJS)
-- [ ] Global Exception Filter, Response Interceptor ve ValidationPipe kurulumu.
-- [ ] `AuthModule`: JWT stratejisi, Register, Login, Refresh Token ve Sosyal Giriş (Google/Apple) endpoint'leri.
-- [ ] `CatalogModule`: Kategori ve Varyantlı Ürün CRUD işlemleri (Admin yetkili) ve Listeleme/Detay endpoint'leri (Public).
-- [ ] Seed scripti yazılarak veritabanına örnek kategoriler ve varyantlı ürünler eklenmesi.
+- [x] Global Exception Filter, Response Interceptor ve ValidationPipe kurulumu.
+- [x] `AuthModule`: JWT stratejisi, Register, Login, Refresh Token ve Sosyal Giriş (Google/Apple) endpoint'leri.
+- [x] `CatalogModule`: Kategori ve Varyantlı Ürün CRUD işlemleri (Admin yetkili) ve Listeleme/Detay endpoint'leri (Public).
+- [x] Seed scripti yazılarak veritabanına örnek kategoriler ve varyantlı ürünler eklenmesi.
 
 ## Faz 3: Sepet, Sipariş ve Ödeme Motoru
 - [ ] `CartModule`: Redis tabanlı sepet servisi ve misafir-üye sepet birleştirme mantığı.
