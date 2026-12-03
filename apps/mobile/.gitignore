@@ -1,0 +1,10 @@
+.expo
+dist
+expo-env.d.ts
+ios
+android
+google-service-account.json
+*.p8
+*.p12
+*.jks
+*.mobileprovision
