@@ -15,9 +15,9 @@ Bu yol haritası, Claude Code ile adım adım ve hatasız ilerlemek için fazlar
 - [x] Seed scripti yazılarak veritabanına örnek kategoriler ve varyantlı ürünler eklenmesi.
 
 ## Faz 3: Sepet, Sipariş ve Ödeme Motoru
-- [ ] `CartModule`: Redis tabanlı sepet servisi ve misafir-üye sepet birleştirme mantığı.
-- [ ] `OrderModule`: Stok kilitleme mekanizması ile sipariş oluşturma.
-- [ ] `PaymentModule`: İyzico veya Stripe test ortamı entegrasyonu ve webhook doğrulaması.
+- [x] `CartModule`: Redis tabanlı sepet servisi ve misafir-üye sepet birleştirme mantığı.
+- [x] `OrderModule`: Stok kilitleme mekanizması ile sipariş oluşturma.
+- [x] `PaymentModule`: İyzico veya Stripe test ortamı entegrasyonu ve webhook doğrulaması.
 
 ## Faz 4: Mobil Uygulama (iOS & Android - Expo)
 - [ ] Expo Router ile Tab navigasyonu (`Ana Sayfa`, `Kategoriler`, `Sepetim`, `Hesabım`).

@@ -1,4 +1,5 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Headers, HttpCode, Post } from '@nestjs/common';
+import { CartService } from '../cart/cart.service';
 import type { AuthResult } from '@eticaret/shared-types';
 import { CurrentUser, JwtUser, Public } from '../common/decorators';
 import { AuthService } from './auth.service';
@@ -6,16 +7,22 @@ import { DeviceTokenDto, LoginDto, OAuthDto, RefreshDto, RegisterDto } from './d
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(private readonly auth: AuthService, private readonly cart: CartService) {}
+
+  /** Login/register/oauth sırasında X-Guest-Session-Id geldiyse misafir sepeti üyeye birleştirilir. */
+  private async withMerge(result: AuthResult, guest?: string): Promise<AuthResult> {
+    if (guest && /^[0-9a-f-]{36}$/i.test(guest)) await this.cart.merge(guest, result.user.id);
+    return result;
+  }
 
   @Public() @Post('register')
-  register(@Body() dto: RegisterDto): Promise<AuthResult> {
-    return this.auth.register(dto);
+  async register(@Body() dto: RegisterDto, @Headers('x-guest-session-id') guest?: string): Promise<AuthResult> {
+    return this.withMerge(await this.auth.register(dto), guest);
   }
 
   @Public() @Post('login') @HttpCode(200)
-  login(@Body() dto: LoginDto): Promise<AuthResult> {
-    return this.auth.login(dto);
+  async login(@Body() dto: LoginDto, @Headers('x-guest-session-id') guest?: string): Promise<AuthResult> {
+    return this.withMerge(await this.auth.login(dto), guest);
   }
 
   @Public() @Post('refresh') @HttpCode(200)
@@ -24,17 +31,23 @@ export class AuthController {
   }
 
   @Public() @Post('oauth/apple') @HttpCode(200)
-  apple(@Body() dto: OAuthDto): Promise<AuthResult> {
-    return this.auth.loginWithApple(dto);
+  async apple(@Body() dto: OAuthDto, @Headers('x-guest-session-id') guest?: string): Promise<AuthResult> {
+    return this.withMerge(await this.auth.loginWithApple(dto), guest);
   }
 
   @Public() @Post('oauth/google') @HttpCode(200)
-  google(@Body() dto: OAuthDto): Promise<AuthResult> {
-    return this.auth.loginWithGoogle(dto);
+  async google(@Body() dto: OAuthDto, @Headers('x-guest-session-id') guest?: string): Promise<AuthResult> {
+    return this.withMerge(await this.auth.loginWithGoogle(dto), guest);
   }
 
   @Post('device-token') @HttpCode(200)
   async deviceToken(@CurrentUser() user: JwtUser, @Body() dto: DeviceTokenDto): Promise<void> {
     await this.auth.saveDeviceToken(user.id, dto);
+  }
+
+  @Post('merge-cart') @HttpCode(200)
+  async mergeCart(@CurrentUser() user: JwtUser, @Headers('x-guest-session-id') guest?: string): Promise<void> {
+    if (!guest || !/^[0-9a-f-]{36}$/i.test(guest)) throw new BadRequestException('Geçerli bir X-Guest-Session-Id gerekli.');
+    await this.cart.merge(guest, user.id);
   }
 }
